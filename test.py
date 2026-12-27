@@ -6,6 +6,7 @@ payload = {
     'theme_id': 1,
     'variable_id': 2,
     'geography_level': 0,
+    'include_months': False,
     'start_year': 1903,
     'end_year': 1903,
 }

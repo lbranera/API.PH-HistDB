@@ -67,6 +67,7 @@ POST /search
 | `geography_level` | integer | No | 0 - country, 1 - island group, 2 - province |
 | `start_year` | integer | No | Filter data starting from this year |
 | `end_year` | integer | No | Filter data up to this year |
+| `include_months` | boolean | No | Filter data wheter or not to include month-data |
 
 **Full URL:**
 🔗 https://api-ph-histdb-six.vercel.app/search
@@ -109,6 +110,7 @@ payload = {
     'geography_level': 0, # country level
     'start_year': 1903,
     'end_year': 1918,
+    'include_months': False, # if you want year-only data
 }
 
 response = requests.post(url, json=payload)
