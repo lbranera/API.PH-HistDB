@@ -7,3 +7,4 @@ class SearchQuery(BaseModel):
     geography_level: Optional[int] = None
     start_year: Optional[int] = None
     end_year: Optional[int] = None
+    include_months: bool = True

@@ -68,6 +68,7 @@ def get_variable(variable_id: int):
 @app.get("/sources", tags=["Sources"])
 def get_sources():
     df = read_csv("./db/sources.csv")
+    df = df.sort_values("title")
     result = get_json(df)
     return {
         "size": len(result),
@@ -77,6 +78,11 @@ def get_sources():
 @app.post("/search", tags=["Search"])
 def search_data(search_query: SearchQuery):
     filtered_df = read_csv("./db/observations.csv")
+
+    if not search_query.include_months:
+        filtered_df = filtered_df[filtered_df["month"].isna()]
+
+    print(filtered_df.head())
     variables_df = read_csv("./db/variables.csv")
 
     # filter by theme id through the variables table
