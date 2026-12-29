@@ -1,6 +1,7 @@
 import pandas as pd
+import numpy as np
 from fastapi import FastAPI, HTTPException
-from schemas import SearchQuery
+from schemas import FilterQuery, SearchQuery
 
 app = FastAPI()
 
@@ -12,6 +13,91 @@ def read_csv(file_path):
 def get_json(df):
     result = df.to_dict(orient='records')
     return result
+
+def filter(query: FilterQuery):
+    filtered_df = read_csv("./db/observations.csv")
+
+    if not query.include_months:
+        filtered_df = filtered_df[filtered_df["month"].isna()]
+
+    variables_df = read_csv("./db/variables.csv")
+
+    # filter by theme id through the variables table
+    if query.theme_id is not None:
+        matching_variable_ids = variables_df.loc[
+            variables_df["theme_id"] == query.theme_id, "id"
+        ]
+        filtered_df = filtered_df[filtered_df["variable_id"].isin(matching_variable_ids)]
+
+    # filter by variable id
+    if query.variable_id is not None:
+        filtered_df = filtered_df[filtered_df["variable_id"] == query.variable_id]
+
+    # filter by geography id
+    if query.geography_id is not None:
+        filtered_df = filtered_df[filtered_df["geography_id"] == query.geography_id]
+
+    # filter by geography level
+    if query.geography_level is not None:
+        geography_df = read_csv("./db/geography.csv")
+        geography_levels = geography_df.set_index("id")["level"].to_dict()
+        matching_indexes = []
+
+        for index, observation in filtered_df.iterrows():
+            geography_id = observation["geography_id"]
+            if (
+                geography_id in geography_levels
+                and geography_levels[geography_id] == query.geography_level
+            ):
+                matching_indexes.append(index)
+
+        filtered_df = filtered_df.loc[matching_indexes]
+
+    # filter by start year
+    if query.start_year is not None:
+        filtered_df = filtered_df[filtered_df["year"] >= query.start_year]
+
+    #filter by end year
+    if query.end_year is not None:
+        filtered_df = filtered_df[filtered_df["year"] <= query.end_year]
+
+    # add variable and geography dict in filtered df
+    geography_df = read_csv("./db/geography.csv")
+
+    variables_dict = variables_df.set_index("id").to_dict("index")
+    geography_dict = geography_df.set_index("id").to_dict("index")
+
+    filtered_df["variable"] = filtered_df["variable_id"].map(
+        lambda x: {"id": x, **variables_dict.get(x, {})}
+    )
+
+    filtered_df["geography"] = filtered_df["geography_id"].map(
+        lambda x: {"id": x, **geography_dict.get(x, {})}
+    )
+
+    # add citations and sources dict in filtered df
+    citations_df = read_csv("./db/citations.csv")
+    citations_dict = citations_df.set_index("id").to_dict("index")    
+    sources_df = read_csv("./db/sources.csv")
+    sources_dict = sources_df.set_index("id").to_dict("index")
+
+    for citation_id, citation in citations_dict.items():
+        source_id = citation.pop("source_id", None)
+        citation.pop("source_slug")
+
+        citation["source"] = (
+            {"id": source_id, **sources_dict.get(source_id, {})}
+            if source_id is not None
+            else None
+        )
+
+    filtered_df["citation"] = filtered_df["citation_id"].map(
+        lambda x: {"id": x, **citations_dict.get(x, {})}
+    )
+
+    filtered_df = filtered_df.drop(columns=["variable_id", "geography_id", "citation_id"])
+    filtered_df = filtered_df.sort_values(by=["year"])
+    return filtered_df
 
 ''' API Endpoints '''
 
@@ -87,97 +173,74 @@ def geography_by_level(level: int):
     }
 
 @app.post("/search", tags=["Search"])
-def search_data(search_query: SearchQuery):
-    filtered_df = read_csv("./db/observations.csv")
-
-    if not search_query.include_months:
-        filtered_df = filtered_df[filtered_df["month"].isna()]
-
-    print(filtered_df.head())
-    variables_df = read_csv("./db/variables.csv")
-
-    # filter by theme id through the variables table
-    if search_query.theme_id is not None:
-        matching_variable_ids = variables_df.loc[
-            variables_df["theme_id"] == search_query.theme_id, "id"
-        ]
-        filtered_df = filtered_df[filtered_df["variable_id"].isin(matching_variable_ids)]
-
-    # filter by variable id
-    if search_query.variable_id is not None:
-        filtered_df = filtered_df[filtered_df["variable_id"] == search_query.variable_id]
-
-    # filter by geography id
-    if search_query.geography_id is not None:
-        filtered_df = filtered_df[filtered_df["geography_id"] == search_query.geography_id]
-
-    # filter by geography level
-    if search_query.geography_level is not None:
-        geography_df = read_csv("./db/geography.csv")
-        geography_levels = geography_df.set_index("id")["level"].to_dict()
-        matching_indexes = []
-
-        for index, observation in filtered_df.iterrows():
-            geography_id = observation["geography_id"]
-            if (
-                geography_id in geography_levels
-                and geography_levels[geography_id] == search_query.geography_level
-            ):
-                matching_indexes.append(index)
-
-        filtered_df = filtered_df.loc[matching_indexes]
-
-    # filter by start year
-    if search_query.start_year is not None:
-        filtered_df = filtered_df[filtered_df["year"] >= search_query.start_year]
-
-    #filter by end year
-    if search_query.end_year is not None:
-        filtered_df = filtered_df[filtered_df["year"] <= search_query.end_year]
-
-    # add variable and geography dict in filtered df
-    geography_df = read_csv("./db/geography.csv")
-
-    variables_dict = variables_df.set_index("id").to_dict("index")
-    geography_dict = geography_df.set_index("id").to_dict("index")
-
-    filtered_df["variable"] = filtered_df["variable_id"].map(
-        lambda x: {"id": x, **variables_dict.get(x, {})}
-    )
-
-    filtered_df["geography"] = filtered_df["geography_id"].map(
-        lambda x: {"id": x, **geography_dict.get(x, {})}
-    )
-
-    # add citations and sources dict in filtered df
-    citations_df = read_csv("./db/citations.csv")
-    citations_dict = citations_df.set_index("id").to_dict("index")    
-    sources_df = read_csv("./db/sources.csv")
-    sources_dict = sources_df.set_index("id").to_dict("index")
-
-    for citation_id, citation in citations_dict.items():
-        source_id = citation.pop("source_id", None)
-        citation.pop("source_slug")
-
-        citation["source"] = (
-            {"id": source_id, **sources_dict.get(source_id, {})}
-            if source_id is not None
-            else None
-        )
-
-    filtered_df["citation"] = filtered_df["citation_id"].map(
-        lambda x: {"id": x, **citations_dict.get(x, {})}
-    )
-
-    filtered_df = filtered_df.drop(columns=["variable_id", "geography_id", "citation_id"])
-    filtered_df = filtered_df.sort_values(by=["year"])
+def search_data(query: SearchQuery):
+    filtered_df = filter(query)
     result = get_json(filtered_df)
 
     return {
         "metadata": {
-            "search_query": search_query,
+            "query": query,
             "size": len(result),
         },
         "data": result
     }
 
+@app.get("/estimate-pop/{geography_id}/{year}", tags=["Estimate"])
+def estimate_population(geography_id: int, year: int):
+    filter_query = FilterQuery(
+        variable_id=1,
+        geography_id=geography_id,
+        include_months=False,
+    )
+
+    population_df = filter(filter_query)
+    population_df = population_df.dropna(subset=["year", "value"]).copy()
+
+    if population_df.empty:
+        raise HTTPException(
+            status_code=404,
+            detail="No population observations found for the geography",
+        )
+
+    population_df["year"] = pd.to_numeric(population_df["year"], errors="coerce")
+    population_df["value"] = pd.to_numeric(population_df["value"], errors="coerce")
+    population_df = population_df.dropna(subset=["year", "value"])
+    population_df = population_df.drop_duplicates(subset=["year"])
+
+    actual_population = population_df.loc[
+        population_df["year"] == year, "value"
+    ]
+    if not actual_population.empty:
+        value = float(actual_population.iloc[0])
+        return {
+            "geography_id": geography_id,
+            "year": year,
+            "estimated_population": int(value) if value.is_integer() else value,
+        }
+
+    population_df = population_df[population_df["value"] > 0]
+
+    if len(population_df) < 2:
+        raise HTTPException(
+            status_code=422,
+            detail="At least two population observations are required",
+        )
+
+    log_population_model = np.poly1d(
+        np.polyfit(population_df["year"], np.log(population_df["value"]), deg=1)
+    )
+
+    with np.errstate(over="ignore"):
+        predicted_population = float(np.exp(log_population_model(year)))
+
+    if not np.isfinite(predicted_population):
+        raise HTTPException(
+            status_code=422,
+            detail="The requested year produces an estimate outside the supported range",
+        )
+
+    return {
+        "geography_id": geography_id,
+        "year": year,
+        "estimated_population": round(predicted_population),
+    }
