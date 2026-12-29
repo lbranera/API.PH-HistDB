@@ -75,6 +75,17 @@ def get_sources():
         "data": result
     }
 
+@app.get("/geography/level/{level}", tags=["Geography"])
+def geography_by_level(level: int):
+    df = read_csv("./db/geography.csv")
+    filtered_df = df[df["level"] == level]
+    result = get_json(filtered_df)
+
+    return {
+        "size": len(result),
+        "data": result,
+    }
+
 @app.post("/search", tags=["Search"])
 def search_data(search_query: SearchQuery):
     filtered_df = read_csv("./db/observations.csv")
@@ -95,6 +106,10 @@ def search_data(search_query: SearchQuery):
     # filter by variable id
     if search_query.variable_id is not None:
         filtered_df = filtered_df[filtered_df["variable_id"] == search_query.variable_id]
+
+    # filter by geography id
+    if search_query.geography_id is not None:
+        filtered_df = filtered_df[filtered_df["geography_id"] == search_query.geography_id]
 
     # filter by geography level
     if search_query.geography_level is not None:
