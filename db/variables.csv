@@ -4,6 +4,7 @@ id,name,slug,theme_id
 3,Female,pop-female,1
 4,Single,pop-single,1
 5,Married,pop-married,1
+21,Marriages,pop-marriages,1
 6,Births,pop-births,1
 7,Deaths,pop-deaths,1
 8,Land Area,geo-land,3

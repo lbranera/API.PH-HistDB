@@ -875,3 +875,7 @@ id,variable_id,geography_id,year,month,value,unit,citation_id,notes
 874,1,1,1591,,667612,people,39,
 875,1,1,1735,,837182,people,39,
 876,1,1,1800,,1561251,people,39,
+877,6,1,1963,,786698,people,40,
+878,7,1,1963,,214412,people,41,
+879,21,1,1963,,155081,marriages,42,
+880,21,1,1961,,153307,marriages,43,
