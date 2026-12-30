@@ -104,7 +104,7 @@ def filter(query: FilterQuery):
     )
 
     filtered_df = filtered_df.drop(columns=["variable_id", "geography_id", "citation_id"])
-    filtered_df = filtered_df.sort_values(by=["year"])
+    filtered_df = filtered_df.sort_values(by=["year", "month"])
     return filtered_df
 
 ''' API Endpoints '''
