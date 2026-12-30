@@ -867,3 +867,5 @@ id,variable_id,geography_id,year,month,value,unit,citation_id,notes
 866,18,1,1895,,62,,35
 867,18,1,1896,,66,,35
 868,18,1,1897,,107,,35
+869,8,2,1903,,40969,sq_mi,36
+870,8,4,1903,,36292,sq_mi,36
