@@ -103,10 +103,17 @@ def filter(query: FilterQuery):
 
 @app.get("/")
 def home():
+    observations_df = read_csv("./db/observations.csv")
+    sources_df = read_csv("./db/sources.csv")
+    variables_df = read_csv("./db/variables.csv")
+
     return {
         "message": "Welcome to the API.PH-HistDB!",
         "version": 1.0,
         "author": "Lorenz Timothy Barco Ranera",
+        "data_size": len(observations_df),
+        "sources_size": len(sources_df),
+        "variables_size": len(variables_df),
     }
 
 @app.get("/themes", tags=["Themes"])
