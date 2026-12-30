@@ -21,6 +21,7 @@ def filter(query: FilterQuery):
         filtered_df = filtered_df[filtered_df["month"].isna()]
 
     variables_df = read_csv("./db/variables.csv")
+    citations_df = read_csv("./db/citations.csv")
 
     # filter by theme id through the variables table
     if query.theme_id is not None:
@@ -28,6 +29,13 @@ def filter(query: FilterQuery):
             variables_df["theme_id"] == query.theme_id, "id"
         ]
         filtered_df = filtered_df[filtered_df["variable_id"].isin(matching_variable_ids)]
+
+    # filter by source id through the citations table
+    if query.source_id is not None:
+        matching_citation_ids = citations_df.loc[
+            citations_df["source_id"] == query.source_id, "id"
+        ]
+        filtered_df = filtered_df[filtered_df["citation_id"].isin(matching_citation_ids)]
 
     # filter by variable id
     if query.variable_id is not None:
@@ -163,6 +171,31 @@ def get_sources():
     df = read_csv("./db/sources.csv")
     df = df.sort_values("title")
     result = get_json(df)
+    return {
+        "size": len(result),
+        "data": result
+    }
+
+@app.get("/sources/{source_id}", tags=["Sources"])
+def get_source(source_id: int):
+    df = read_csv("./db/sources.csv")
+    filtered_df = df[df["id"] == source_id]
+
+    if filtered_df.empty:
+        raise HTTPException(status_code=404, detail="Variable not found")
+
+    result = get_json(filtered_df)
+    return result[0]
+
+@app.get("/sources/{source_id}/data", tags=["Sources"])
+def get_source_data(source_id: int):
+    filter_query = FilterQuery(
+        source_id=source_id,
+    )
+
+    data = filter(filter_query)
+    result = get_json(data)
+
     return {
         "size": len(result),
         "data": result
