@@ -879,15 +879,15 @@ id,variable_id,geography_id,year,month,value,unit,period_years,citation_id,notes
 878,7,1,1963,,214412,people,1,41,
 879,21,1,1963,,155081,marriages,1,42,
 880,21,1,1961,,153307,marriages,1,43,
-881,10,1,1869,1,26.39,celsius,5,44,
-882,10,1,1869,2,27.2,celsius,5,44,
-883,10,1,1869,3,28.6,celsius,5,44,
-884,10,1,1869,4,30.1,celsius,5,44,
-885,10,1,1869,5,29.25,celsius,5,44,
-886,10,1,1869,6,27.85,celsius,5,44,
-887,10,1,1869,7,27.38,celsius,5,44,
-888,10,1,1869,8,27.95,celsius,5,44,
-889,10,1,1869,9,27.48,celsius,5,44,
-890,10,1,1869,10,28.10,celsius,5,44,
-891,10,1,1869,11,26.83,celsius,5,44,
-892,10,1,1869,12,26.33,celsius,5,44,
+881,10,1,1869,1,26.39,celsius,5,44,mean value from 1865-1869
+882,10,1,1869,2,27.2,celsius,5,44,mean value from 1865-1869
+883,10,1,1869,3,28.6,celsius,5,44,mean value from 1865-1869
+884,10,1,1869,4,30.1,celsius,5,44,mean value from 1865-1869
+885,10,1,1869,5,29.25,celsius,5,44,mean value from 1865-1869
+886,10,1,1869,6,27.85,celsius,5,44,mean value from 1865-1869
+887,10,1,1869,7,27.38,celsius,5,44,mean value from 1865-1869
+888,10,1,1869,8,27.95,celsius,5,44,mean value from 1865-1869
+889,10,1,1869,9,27.48,celsius,5,44,mean value from 1865-1869
+890,10,1,1869,10,28.10,celsius,5,44,mean value from 1865-1869
+891,10,1,1869,11,26.83,celsius,5,44,mean value from 1865-1869
+892,10,1,1869,12,26.33,celsius,5,44,mean value from 1865-1869
