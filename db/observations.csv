@@ -827,10 +827,10 @@ id,variable_id,geography_id,year,month,value,unit,period_years,citation_id,notes
 826,17,41,1895,,429,,1,30,
 827,17,41,1896,,378,,1,30,
 828,17,41,1897,,587,,1,30,
-829,1,1,2024,,112729484,,1,31,"Population counts for the regions do not add up to the national total. Excludes 2,098 Filipinos in Philippine Embassies, Consulates and Missions Abroad."
-830,1,1,2015,,100979303,,1,32,
-831,1,1,2010,,92337852,,1,33,
-832,1,1,2007,,88566732,,1,33,
+829,1,1,2024,,112729484,people,1,31,"Population counts for the regions do not add up to the national total. Excludes 2,098 Filipinos in Philippine Embassies, Consulates and Missions Abroad."
+830,1,1,2015,,100979303,people,1,32,
+831,1,1,2010,,92337852,people,1,33,
+832,1,1,2007,,88566732,people,1,33,
 833,18,41,1880,,13,,1,34,
 834,18,41,1881,,17,,1,34,
 835,18,41,1882,,26,,1,34,
