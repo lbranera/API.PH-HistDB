@@ -11,7 +11,7 @@ Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](m
 
 
 ## Documentation
-🔗 [https://ph-historical-database.vercel.app/docs](https://ph-historical-database.vercel.app/docs)
+🔗 [https://histdb-ph.vercel.app/docs](https://histdb-ph.vercel.app/docs)
 
 🔗 [https://api-histdb-ph.vercel.app/docs](https://api-histdb-ph.vercel.app/docs)
 
