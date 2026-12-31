@@ -7,6 +7,11 @@ app = FastAPI()
 
 def read_csv(file_path):
     df = pd.read_csv(file_path).astype(object)
+    if "value" in df.columns:
+        df["value"] = pd.to_numeric(
+            df["value"].astype("string").str.strip(),
+            errors="coerce",
+        )
     df = df.where(df.notna(), None)
     return df
 
