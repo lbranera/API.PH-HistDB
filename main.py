@@ -210,6 +210,7 @@ def get_source_data(source_id: int):
 def geography_by_level(level: int):
     df = read_csv("./db/geography.csv")
     filtered_df = df[df["level"] == level]
+    filtered_df = filtered_df.sort_values("name")
     result = get_json(filtered_df)
 
     return {
