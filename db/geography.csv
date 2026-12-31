@@ -1,68 +1,74 @@
-id,name,type,parent_id,level
-1,Philippines,country,,1
-2,Luzon,island_group,1,2
-3,Visayas,island_group,1,2
-4,Mindanao,island_group,1,2
-5,Abra,province,2,3
-6,Agusan,province,4,3
-7,Albay,province,2,3
-8,Ambos Camarines,province,2,3
-9,Antique,province,3,3
-10,Apayao,province,2,3
-11,Basilan,province,4,3
-12,Bataan,province,2,3
-13,Batanes,province,2,3
-14,Batangas,province,2,3
-15,Benguet,province,2,3
-16,Bohol,province,3,3
-17,Bontoc,province,2,3
-18,Bukidnon,province,4,3
-19,Bulacan,province,2,3
-20,Cagayan,province,2,3
-21,Capiz,province,3,3
-22,Catanduanes,province,2,3
-23,Cavite,province,2,3
-24,Cebu,province,3,3
-25,Cotabato,province,4,3
-26,Dapitan,town,66,4
-27,Davao,province,4,3
-28,Ifugao,province,2,3
-29,Ilocos Norte,province,2,3
-30,Ilocos Sur,province,2,3
-31,Iloilo,province,3,3
-32,Isabela,province,2,3
-33,Jolo,town,61,4
-34,Kalinga,province,2,3
-35,La Union,province,2,3
-36,Laguna,province,2,3
-37,Lanao,province,4,3
-38,Lepanto-Amburayan,province,2,3
-39,Lepanto-Bontoc,province,2,3
-40,Leyte,province,3,3
-41,Manila City,town,2,4
-42,Marinduque,province,2,3
-43,Masbate,province,2,3
-44,Mindoro,province,2,3
-45,Misamis,province,4,3
-46,Negros Occidental,province,3,3
-47,Negros Oriental,province,3,3
-48,Nueva Ecija,province,2,3
-49,Nueva Vizcaya,province,2,3
-50,Palawan,province,2,3
-51,Pampanga,province,2,3
-52,Pangasinan,province,2,3
-53,Paragua,province,2,3
-54,Paragua Sur,province,2,3
-55,Rizal,province,2,3
-56,Romblon,province,2,3
-57,Samar,province,3,3
-58,Siassi,town,61,4
-59,Siquijor,province,3,3
-60,Sorsogon,province,2,3
-61,Sulu,province,4,3
-62,Surigao,province,4,3
-63,Tarlac,province,2,3
-64,Tayabas,province,2,3
-65,Zambales,province,2,3
-66,Zamboanga,province,4,3
-67,Tawi-Tawi,province,4,3
+id,name,type,level
+1,Philippines,country,1
+2,Luzon,island_group,2
+3,Visayas,island_group,2
+4,Mindanao,island_group,2
+5,Abra,province,3
+6,Agusan,province,3
+7,Albay,province,3
+8,Ambos Camarines,province,3
+9,Antique,province,3
+10,Apayao,province,3
+11,Basilan,province,3
+12,Bataan,province,3
+13,Batanes,province,3
+14,Batangas,province,3
+15,Benguet,province,3
+16,Bohol,province,3
+17,Bontoc,province,3
+18,Bukidnon,province,3
+19,Bulacan,province,3
+20,Cagayan,province,3
+21,Capiz,province,3
+22,Catanduanes,province,3
+23,Cavite,province,3
+24,Cebu,province,3
+25,Cotabato,province,3
+26,Dapitan,town,4
+27,Davao,province,3
+28,Ifugao,province,3
+29,Ilocos Norte,province,3
+30,Ilocos Sur,province,3
+31,Iloilo,province,3
+32,Isabela,province,3
+33,Jolo,town,4
+34,Kalinga,province,3
+35,La Union,province,3
+36,Laguna,province,3
+37,Lanao,province,3
+38,Lepanto-Amburayan,province,3
+39,Lepanto-Bontoc,province,3
+40,Leyte,province,3
+41,Manila City,town,4
+42,Marinduque,province,3
+43,Masbate,province,3
+44,Mindoro,province,3
+45,Misamis,province,3
+46,Negros Occidental,province,3
+47,Negros Oriental,province,3
+48,Nueva Ecija,province,3
+49,Nueva Vizcaya,province,3
+50,Palawan,province,3
+51,Pampanga,province,3
+52,Pangasinan,province,3
+53,Paragua,province,3
+54,Paragua Sur,province,3
+55,Rizal,province,3
+56,Romblon,province,3
+57,Samar,province,3
+58,Siassi,town,4
+59,Siquijor,province,3
+60,Sorsogon,province,3
+61,Sulu,province,3
+62,Surigao,province,3
+63,Tarlac,province,3
+64,Tayabas,province,3
+65,Zambales,province,3
+66,Zamboanga,province,3
+67,Tawi-Tawi,province,3
+68,Tondo,province,3
+69,Camarines Norte,province,3
+70,Camarines Sur,province,3
+71,Negros,province,3
+72,Caraga,province,3
+73,Calamianes,province,3
