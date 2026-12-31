@@ -7,16 +7,15 @@ Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](m
 ☕ [Buy me a coffee](https://buymeacoffee.com/lbranera)
 
 ## Base URL
-🔗 https://api-ph-histdb-six.vercel.app
+🔗 [https://api-histdb-ph.vercel.app](https://api-histdb-ph.vercel.app)
 
 
 ## Documentation
 🔗 [https://ph-historical-database.vercel.app/docs](https://ph-historical-database.vercel.app/docs)
 
-🔗 https://api-ph-histdb-six.vercel.app/docs
+🔗 [https://api-histdb-ph.vercel.app/docs](https://api-histdb-ph.vercel.app/docs)
 
 ## Technology
-
 - Python
 - FastAPI
 - Vercel
