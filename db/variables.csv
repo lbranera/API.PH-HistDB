@@ -20,3 +20,4 @@ id,name,slug,theme_id
 18,Earthquakes,geo-earthquakes,3
 19,Tributo,econ-tributo,4
 20,Revenues,econ-revenues,4
+22,Cholera Deaths,health-cholera,2
