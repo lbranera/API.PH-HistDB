@@ -1,9 +1,18 @@
 import pandas as pd
-import numpy as np
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from methods import exponential_growth, linear_interpolation
 from schemas import FilterQuery, SearchQuery
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 def read_csv(file_path):
     df = pd.read_csv(file_path).astype(object)
@@ -252,6 +261,7 @@ def estimate_population(geography_id: int, year: int):
     population_df["value"] = pd.to_numeric(population_df["value"], errors="coerce")
     population_df = population_df.dropna(subset=["year", "value"])
     population_df = population_df.drop_duplicates(subset=["year"])
+    population_df = population_df.sort_values("year")
 
     actual_population = population_df.loc[
         population_df["year"] == year, "value"
@@ -261,32 +271,29 @@ def estimate_population(geography_id: int, year: int):
         return {
             "geography_id": geography_id,
             "year": year,
-            "estimated_population": int(value) if value.is_integer() else value,
+            "estimates": {
+                "exponential_growth": int(value) if value.is_integer() else value,
+                "linear_interpolation": None,
+            },
         }
 
-    population_df = population_df[population_df["value"] > 0]
-
-    if len(population_df) < 2:
+    try:
+        predicted_exponential_population = exponential_growth(population_df, year)
+    except ValueError as error:
         raise HTTPException(
             status_code=422,
-            detail="At least two population observations are required",
+            detail=str(error),
         )
-
-    log_population_model = np.poly1d(
-        np.polyfit(population_df["year"], np.log(population_df["value"]), deg=1)
+    predicted_linear_interpolation_population = linear_interpolation(
+        population_df,
+        year,
     )
-
-    with np.errstate(over="ignore"):
-        predicted_population = float(np.exp(log_population_model(year)))
-
-    if not np.isfinite(predicted_population):
-        raise HTTPException(
-            status_code=422,
-            detail="The requested year produces an estimate outside the supported range",
-        )
 
     return {
         "geography_id": geography_id,
         "year": year,
-        "estimated_population": round(predicted_population),
+        "estimates": {
+            "exponential_growth": predicted_exponential_population,
+            "linear_interpolation": predicted_linear_interpolation_population,
+        },
     }
